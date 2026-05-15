@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity in the City | Jamaica Gospel Experience 2028</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .heading { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+    <!-- HERO -->
+    <section class="hero-bg h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="text-center z-10 px-6">
+            <img src="https://picsum.photos/id/1015/400/120" alt="Unity Logo" class="mx-auto mb-8 rounded-full border-4 border-yellow-400">
+            <h1 class="text-7xl md:text-8xl heading font-bold tracking-tight mb-4">JAMAICA GOSPEL EXPERIENCE</h1>
+            <p class="text-3xl text-yellow-400 mb-8">Ultimate Gospel Experience • August 1-8, 2028</p>
+            <p class="max-w-2xl mx-auto text-xl mb-12">One Experience. Many Lives. Limitless Impact.</p>
+            <div class="flex gap-6 justify-center">
+                <button onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})" 
+                        class="bg-yellow-400 hover:bg-yellow-300 text-black px-10 py-4 rounded-full text-xl font-semibold flex items-center gap-3 transition">
+                    <i class="fas fa-calendar"></i> Explore the Week
+                </button>
+                <button onclick="showROI()" 
+                        class="border-2 border-white hover:bg-white hover:text-black px-10 py-4 rounded-full text-xl font-semibold transition">
+                    See the Impact
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-4xl"></i>
+        </div>
+    </section>
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full bg-black/90 backdrop-blur-md z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-yellow-400 text-2xl">🇯🇲</span>
+                <span class="heading text-2xl font-bold">Unity in the City</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+                <a href="#vision" class="hover:text-yellow-400 transition">Vision</a>
+                <a href="#calendar" class="hover:text-yellow-400 transition">The Week</a>
+                <a href="#budget" class="hover:text-yellow-400 transition">Investment</a>
+                <a href="#impact" class="hover:text-yellow-400 transition">Impact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- INTERACTIVE CALENDAR -->
+    <section id="calendar" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl heading text-center mb-4">National Gospel Week</h2>
+            <p class="text-center text-2xl text-yellow-400 mb-16">August 1 — 8, 2028</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-7 gap-6">
+                <div class="bg-zinc-800 p-6 rounded-3xl hover:scale-105 transition cursor-pointer" onclick="showDay(1)">
+                    <div class="text-yellow-400 text-sm">AUG 1</div>
+                    <div class="text-2xl font-bold mt-2">WORSHIP EXPERIENCE</div>
+                    <div class="text-sm mt-6 text-zinc-400">King's House • Michael W. Smith & more</div>
+                </div>
+                <!-- Additional days abbreviated for demo -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI SIMULATOR -->
+    <section class="py-24 bg-black">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-5xl heading text-center mb-16">ROI Simulator</h2>
+            <div class="bg-zinc-900 p-10 rounded-3xl">
+                <label class="block text-sm mb-2">Your Investment ($M)</label>
+                <input type="range" id="investment" min="5" max="30" value="15" step="1" 
+                       class="w-full accent-yellow-400" oninput="updateROI()">
+                <div class="flex justify-between text-sm text-zinc-400 mt-1">
+                    <span>$5M</span><span id="invValue" class="font-mono text-yellow-400">$15M</span><span>$30M</span>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div id="jobs" class="text-5xl font-bold text-emerald-400">2,840</div>
+                        <div class="text-sm text-zinc-400">JOBS CREATED</div>
+                    </div>
+                    <div>
+                        <div id="visitors" class="text-5xl font-bold text-sky-400">87,500</div>
+                        <div class="text-sm text-zinc-400">INTERNATIONAL VISITORS</div>
+                    </div>
+                    <div>
+                        <div id="revenue" class="text-5xl font-bold text-amber-400">$142M</div>
+                        <div class="text-sm text-zinc-400">ECONOMIC IMPACT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE ASK -->
+    <section class="py-24 bg-gradient-to-b from-zinc-900 to-black">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-6xl heading mb-6">Our Ask</h2>
+            <div class="text-7xl font-bold text-yellow-400 mb-8">$15 MILLION</div>
+            <p class="text-2xl max-w-xl mx-auto">Strategic funding to build a world-class gospel tourism platform for Jamaica</p>
+            <button onclick="showInterestForm()" 
+                    class="mt-12 bg-white text-black px-16 py-6 rounded-2xl text-2xl font-semibold hover:scale-105 transition">
+                I WANT TO BE PART OF THIS MOVEMENT
+            </button>
+        </div>
+    </section>
+
+    <script>
+        function updateROI() {
+            const val = document.getElementById('investment').value;
+            document.getElementById('invValue').textContent = '$' + val + 'M';
+            
+            const multiplier = val / 15;
+            document.getElementById('jobs').textContent = Math.round(2840 * multiplier);
+            document.getElementById('visitors').textContent = Math.round(87500 * multiplier).toLocaleString();
+            document.getElementById('revenue').textContent = '$' + Math.round(142 * multiplier) + 'M';
+        }
+
+        function showDay(day) {
+            alert("Day " + day + " details would open in full version (from proposal deck).");
+        }
+
+        function showROI() {
+            document.getElementById('calendar').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function showInterestForm() {
+            const name = prompt("What's your name?");
+            if (name) {
+                alert("Thank you, " + name + "! Your interest has been noted. The Unity team will contact you shortly. 🇯🇲");
+            }
+        }
+    </script>
+</body>
+</html>
